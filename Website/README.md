@@ -1,6 +1,6 @@
 # Website
 
-Cloudflare Workers serves the public XTC site at `xcelsiortech.org`. The Worker saves Contact inquiries in D1 and can send a reference-only alert after each successful submission.
+Cloudflare Workers serves the public XTC site at `xcelsiortech.org`. The Worker saves Contact inquiries in D1 and can email the configured recipient the inquiry reference, name, email address, topic, and message after each successful submission.
 
 ## Local preview
 

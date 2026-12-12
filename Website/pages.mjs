@@ -154,7 +154,7 @@ function contact(_config, state) {
     <label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email" maxlength="254" required value="${escapeHtml(values.email)}">
     <label for="topic">What can we help with?</label><select id="topic" name="topic" required><option value="">Choose a topic</option>${topics.map(topic => `<option${values.topic === topic ? ' selected' : ''}>${topic}</option>`).join('')}</select>
     <label for="details">Tell us what’s happening</label><textarea id="details" name="details" rows="5" maxlength="3000" required aria-describedby="contact-privacy">${escapeHtml(values.details)}</textarea>
-    <p class="form-note" id="contact-privacy">XTC receives your details so we can reply. Please keep passwords and verification codes private.</p>
+    <p class="form-note" id="contact-privacy">XTC stores your inquiry and emails it to our support inbox so we can reply. Please keep passwords and verification codes private.</p>
     <button class="button button-primary" type="submit">Send inquiry</button>
   </form>`;
   return masthead('Contact', 'Talk to a person at XTC.', 'Tell us what you need help with. A short description gives us a place to start.') + `<section class="section"><div class="wrap contact-layout"><div><h2>What to include</h2><ul class="reading-list"><li>The device, account, or space you’re asking about.</li><li>What you were trying to do when the problem started.</li><li>Any steps you already tried.</li></ul><p>For immediate guidance on a suspicious message, ${link('start with XTC Agent', '/Agent#suspicious')}.</p></div>${body}</div></section>`;

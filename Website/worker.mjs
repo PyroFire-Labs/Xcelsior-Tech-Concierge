@@ -29,15 +29,24 @@ async function deliverContactAlert(env, id) {
     const pending = await env.CONTACT_DB.prepare(`
       UPDATE contact_inquiries SET alert_due_at = ?
       WHERE id = ? AND alert_due_at <= ? AND alert_sent_at IS NULL
-      RETURNING id
+      RETURNING name, email, topic, details
     `).bind(retryAt, id, now).first();
     if (!pending) return;
 
+    const { name, email, topic, details } = pending;
     await env.CONTACT_EMAIL.send({
       from: { email: alertSender, name: 'Xcelsior Tech Concierge' },
       to: env.XTS_CONTACT_ALERT_TO,
       subject: 'New Xcelsior contact inquiry',
-      text: `A new inquiry was saved in the Xcelsior Contact inbox.\n\nReference: ${id}\n\nOpen xcelsior-tech-contact in Cloudflare D1 to read and respond.`,
+      text: [
+        `Reference: ${id}`,
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Topic: ${topic}`,
+        '',
+        'Message:',
+        details,
+      ].join('\n'),
     });
 
     await env.CONTACT_DB.prepare(`

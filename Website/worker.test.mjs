@@ -122,7 +122,7 @@ test('Cloudflare serves public pages and stores repeat-safe Contact receipts in 
   assert.deepEqual((await stored()).results, [expected]);
 });
 
-test('Contact alerts retry a failed send without duplicating form receipts or exposing inquiry details', async t => {
+test('Contact alerts send all inquiry fields to the configured inbox after a failed send', async t => {
   const worker = await localWorker(t);
   const { CONTACT_DB } = await worker.getEnv();
   await worker.applyD1Migrations('CONTACT_DB');
@@ -165,7 +165,7 @@ test('Contact alerts retry a failed send without duplicating form receipts or ex
     name: 'Customer Name',
     email: 'customer@example.invalid',
     topic: 'Technology support',
-    details: 'Private synthetic support details.',
+    details: 'The printer stopped connecting to Wi-Fi.\nI already restarted it.',
   });
   const submit = () => siteWorker.fetch(new Request(url, { method: 'POST', body: draft }), env, context);
   const row = id => CONTACT_DB.prepare('SELECT alert_due_at, alert_sent_at FROM contact_inquiries WHERE id = ?').bind(id).first();
@@ -189,10 +189,15 @@ test('Contact alerts retry a failed send without duplicating form receipts or ex
   assert.equal(alert.to, recipient);
   assert.deepEqual(alert.from, { email: 'contact@notifications.xcelsiortech.org', name: 'Xcelsior Tech Concierge' });
   assert.equal(alert.subject, 'New Xcelsior contact inquiry');
-  assert.ok(alert.text.includes(reference));
-  for (const key of ['name', 'email', 'topic', 'details']) {
-    assert.ok(!JSON.stringify(alert).includes(draft.get(key)), `alert excluded inquiry ${key}`);
-  }
+  assert.equal(alert.text, [
+    `Reference: ${reference}`,
+    `Name: ${draft.get('name')}`,
+    `Email: ${draft.get('email')}`,
+    `Topic: ${draft.get('topic')}`,
+    '',
+    'Message:',
+    draft.get('details'),
+  ].join('\n'));
   assert.deepEqual(await row(oldReference), { alert_due_at: null, alert_sent_at: null });
   const completedAlert = await row(reference);
   assert.equal(completedAlert.alert_due_at, null);
