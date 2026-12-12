@@ -1,0 +1,11 @@
+{
+  "name": "xcelsior-tech-concierge",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test server.test.mjs worker.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  }
+}

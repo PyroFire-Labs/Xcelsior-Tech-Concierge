@@ -1,0 +1,14 @@
+*
+!/site.css
+!/concierge.css
+!/site.js
+!/assets/
+/assets/*
+!/assets/favicon.png
+!/assets/xtc-mark.png
+!/assets/warp-gate.webp
+!/assets/concierge-living.webp
+!/assets/concierge-training.webp
+!/assets/concierge-mecha.webp
+!/assets/bricolage-grotesque-latin.woff2
+!/assets/public-sans-latin.woff2
